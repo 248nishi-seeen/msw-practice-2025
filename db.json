@@ -1,0 +1,19 @@
+{
+  "users": [
+    {
+      "fullName": "テスト更新",
+      "id": "TnSl9szupyo"
+    },
+    {
+      "fullName": "あああ",
+      "email": "",
+      "id": "r99JWRPsqzw"
+    },
+    {
+      "fullName": "いいい",
+      "email": "example@aaa.com",
+      "id": "LVy4PXyxw0A"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

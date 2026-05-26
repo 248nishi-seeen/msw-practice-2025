@@ -1,0 +1,12 @@
+apis/DefaultApi.ts
+apis/index.ts
+docs/DefaultApi.md
+docs/User.md
+docs/UsersIdPutRequest.md
+docs/UsersPostRequest.md
+index.ts
+models/User.ts
+models/UsersIdPutRequest.ts
+models/UsersPostRequest.ts
+models/index.ts
+runtime.ts

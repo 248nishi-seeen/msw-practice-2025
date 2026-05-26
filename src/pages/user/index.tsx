@@ -4,11 +4,14 @@ import {
   deleteUser,
   getUsers,
   updateUser,
-  User,
+  // User,
 } from "@/api/users";
+import { Button, Input } from "@mui/material";
+import { User } from "@/api/generated";
 export default function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -47,10 +50,7 @@ export default function UsersPage() {
   // 👉 配列に1件追加
   // POST
   const handleCreate = async () => {
-    const newUser = await createUser({
-      name,
-      email: "test@example.com",
-    });
+    const newUser = await createUser(name, email);
     setUsers((prev) => [...prev, newUser]);
   };
 
@@ -76,17 +76,22 @@ export default function UsersPage() {
   return (
     <div>
       <h1>ユーザー一覧表示</h1>
-      <input
+      <Input
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      <Input
+        type="text"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+      />
 
-      <button onClick={handleCreate}>追加</button>
+      <Button onClick={handleCreate}>追加</Button>
 
       {users.map((user) => (
         <div key={user.id}>
-          <p>{user.name}</p>
+          <p>{user.fullName}</p>
 
           <button onClick={() => handleUpdate(user.id)}>更新</button>
           <button onClick={() => handleDelete(user.id)}>削除 </button>
