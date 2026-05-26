@@ -13,6 +13,11 @@
       "fullName": "いいい",
       "email": "example@aaa.com",
       "id": "LVy4PXyxw0A"
+    },
+    {
+      "fullName": "ううう新規追加",
+      "email": "",
+      "id": "ccNtgsedzg0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
