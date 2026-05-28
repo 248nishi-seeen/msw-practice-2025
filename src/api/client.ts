@@ -1,9 +1,14 @@
-// src/api/client.ts
+import axios, { AxiosRequestConfig } from "axios";
 
-import { DefaultApi, Configuration } from "./generated";
+export const apiClient = async <T>(
+  url: string,
+  options: AxiosRequestConfig,
+): Promise<T> => {
+  const res = await axios({
+    url,
+    ...options,
+    baseURL: "http://localhost:3001",
+  });
 
-const config = new Configuration({
-  basePath: "http://localhost:3001",
-});
-
-export const api = new DefaultApi(config);
+  return res.data;
+};

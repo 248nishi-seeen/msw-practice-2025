@@ -80,6 +80,48 @@ paths:
         "200":
           description: success
 
+  /login:
+    post:
+      summary: Login
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              required:
+                - email
+                - password
+
+              properties:
+                email:
+                  type: string
+
+                password:
+                  type: string
+
+      responses:
+        "200":
+          description: success
+
+          content:
+            application/json:
+              schema:
+                type: object
+
+                properties:
+                  token:
+                    type: string
+
+                  user:
+                    $ref: "#/components/schemas/User"
+
+        "401":
+          description: unauthorized
+
 components:
   schemas:
     User:

@@ -4,10 +4,13 @@ import {
   deleteUser,
   getUsers,
   updateUser,
-  // User,
 } from "@/api/users";
 import { Button, Input } from "@mui/material";
 import { User } from "@/api/generated";
+
+
+// react query なし openapi.yamlから OpenAPI Generatoで自動生成されたものを使用しやすくするためにwrapしたものをhooksで自分で作成したものを使用(下記の部分)
+// import {createUser,deleteUser,getUsers,updateUser,} from "@/api/users";
 export default function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [name, setName] = useState("");

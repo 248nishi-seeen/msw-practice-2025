@@ -1,6 +1,12 @@
 {
   "users": [
     {
+      "id": "1",
+      "fullName": "テストユーザー",
+      "email": "test@example.com",
+      "password": "password123"
+    },
+    {
       "fullName": "テスト更新",
       "id": "TnSl9szupyo"
     },
