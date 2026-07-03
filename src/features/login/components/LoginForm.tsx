@@ -3,11 +3,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { loginSchema, LoginSchema } from "../schemas/loginSchema";
 
-import { useLoginMutation } from "../hooks/useLoginMutation";
 import { Box, Button, TextField, Typography } from "@mui/material";
+import { usePostLogin } from "@/api/generated";
 
 export const LoginForm = () => {
-  const mutation = useLoginMutation();
+  const loginMutation = usePostLogin();
 
   const {
     register,
@@ -18,7 +18,7 @@ export const LoginForm = () => {
   });
 
   const onSubmit = (data: LoginSchema) => {
-    mutation.mutate(data);
+    loginMutation.mutate({ data: data });
   };
 
   return (
@@ -46,19 +46,22 @@ export const LoginForm = () => {
           helperText={errors.password?.message}
         />
 
-        <Button type="submit" variant="contained" disabled={mutation.isPending}>
-          {mutation.isPending ? "loading..." : "login"}
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={loginMutation.isPending}
+        >
+          {loginMutation.isPending ? "loading..." : "login"}
         </Button>
 
-        {mutation.isSuccess && (
+        {loginMutation.isSuccess && (
           <Typography color="success.main">login success</Typography>
         )}
 
-        {mutation.isError && (
+        {loginMutation.isError && (
           <Typography color="error">login failed</Typography>
         )}
       </Box>
     </form>
-
   );
 };

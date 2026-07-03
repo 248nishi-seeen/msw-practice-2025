@@ -17,6 +17,8 @@ export default function UsersPage() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // /users/index.tsxの方はreact queryを使用して下記のサーバー関連の状態管理が簡単となる
+  // const { data, isLoading } = useGetUsers();これだけで良くなる。
   useEffect(() => {
     // GET
     const fetchUsers = async () => {

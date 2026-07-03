@@ -1,13 +1,8 @@
 {
   "users": [
     {
-      "id": "1",
-      "fullName": "テストユーザー",
-      "email": "test@example.com",
-      "password": "password123"
-    },
-    {
-      "fullName": "テスト更新",
+      "fullName": "編集",
+      "email": "test@gmail.com",
       "id": "TnSl9szupyo"
     },
     {
@@ -24,6 +19,33 @@
       "fullName": "ううう新規追加",
       "email": "",
       "id": "ccNtgsedzg0"
+    },
+    {
+      "email": "test@example.com",
+      "fullName": "aaa",
+      "id": "eBlOLdjQWvI"
+    },
+    {
+      "email": "test@example.com",
+      "fullName": "bbb",
+      "id": "nDk61_-uPAo"
+    },
+    {
+      "email": "test@example.com",
+      "fullName": "body",
+      "id": "cpQFWSD7A74"
+    }
+  ],
+  "login": [
+    {
+      "email": "test@gmail.com",
+      "password": "password111",
+      "id": "TnSl9szupyo"
+    },
+    {
+      "email": "test@example.com",
+      "password": "password123",
+      "id": "SFw4ZU99o0A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

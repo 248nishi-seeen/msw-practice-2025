@@ -4,7 +4,10 @@
  * Test API
  * OpenAPI spec version: 1.0.0
  */
-import { useMutation, useQuery } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery
+} from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
@@ -17,558 +20,467 @@ import type {
   UseMutationOptions,
   UseMutationResult,
   UseQueryOptions,
-  UseQueryResult,
-} from "@tanstack/react-query";
+  UseQueryResult
+} from '@tanstack/react-query';
 
-import { apiClient } from "./client";
-export interface User {
-  id: number;
-  fullName: string;
-  email: string;
-}
+import type {
+  PostLogin200,
+  PostLoginBody,
+  PostUsersBody,
+  PutUsersIdBody,
+  User
+} from './generated.schemas';
 
-export type PostUsersBody = {
-  fullName: string;
-  email: string;
-};
+import { apiClient } from './client';
 
-export type PutUsersIdBody = {
-  fullName?: string;
-  email?: string;
-};
 
-export type PostLoginBody = {
-  email: string;
-  password: string;
-};
 
-export type PostLogin200 = {
-  token?: string;
-  user?: User;
-};
 
 export type getUsersResponse200 = {
-  data: User[];
-  status: 200;
-};
+  data: User[]
+  status: 200
+}
 
-export type getUsersResponseSuccess = getUsersResponse200 & {
+export type getUsersResponseSuccess = (getUsersResponse200) & {
   headers: Headers;
 };
-export type getUsersResponse = getUsersResponseSuccess;
+;
+
+export type getUsersResponse = (getUsersResponseSuccess)
 
 export const getGetUsersUrl = () => {
-  return `/users`;
-};
+
+
+
+
+  return `/users`
+}
 
 /**
  * @summary Get user list
  */
-export const getUsers = async (
-  options?: RequestInit,
-): Promise<getUsersResponse> => {
-  return apiClient<getUsersResponse>(getGetUsersUrl(), {
+export const getUsers = async ( options?: RequestInit): Promise<getUsersResponse> => {
+
+  return apiClient<getUsersResponse>(getGetUsersUrl(),
+  {
     ...options,
-    method: "GET",
-  });
-};
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
 
 export const getGetUsersQueryKey = () => {
-  return [`/users`] as const;
-};
+    return [
+    `/users`
+    ] as const;
+    }
 
-export const getGetUsersQueryOptions = <
-  TData = Awaited<ReturnType<typeof getUsers>>,
-  TError = unknown,
->(options?: {
-  query?: Partial<
-    UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>
-  >;
-}) => {
-  const { query: queryOptions } = options ?? {};
 
-  const queryKey = queryOptions?.queryKey ?? getGetUsersQueryKey();
+export const getGetUsersQueryOptions = <TData = Awaited<ReturnType<typeof getUsers>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>>, }
+) => {
 
-  const queryFn: QueryFunction<Awaited<ReturnType<typeof getUsers>>> = ({
-    signal,
-  }) => getUsers({ signal });
+const {query: queryOptions} = options ?? {};
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getUsers>>,
-    TError,
-    TData
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
-};
+  const queryKey =  queryOptions?.queryKey ?? getGetUsersQueryKey();
 
-export type GetUsersQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getUsers>>
->;
-export type GetUsersQueryError = unknown;
 
-export function useGetUsers<
-  TData = Awaited<ReturnType<typeof getUsers>>,
-  TError = unknown,
->(
-  options: {
-    query: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>
-    > &
-      Pick<
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getUsers>>> = ({ signal }) => getUsers({ signal });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetUsersQueryResult = NonNullable<Awaited<ReturnType<typeof getUsers>>>
+export type GetUsersQueryError = unknown
+
+
+export function useGetUsers<TData = Awaited<ReturnType<typeof getUsers>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getUsers>>,
           TError,
           Awaited<ReturnType<typeof getUsers>>
-        >,
-        "initialData"
-      >;
-  },
-  queryClient?: QueryClient,
-): DefinedUseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetUsers<
-  TData = Awaited<ReturnType<typeof getUsers>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>
-    > &
-      Pick<
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetUsers<TData = Awaited<ReturnType<typeof getUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getUsers>>,
           TError,
           Awaited<ReturnType<typeof getUsers>>
-        >,
-        "initialData"
-      >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
-export function useGetUsers<
-  TData = Awaited<ReturnType<typeof getUsers>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-};
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetUsers<TData = Awaited<ReturnType<typeof getUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
  * @summary Get user list
  */
 
-export function useGetUsers<
-  TData = Awaited<ReturnType<typeof getUsers>>,
-  TError = unknown,
->(
-  options?: {
-    query?: Partial<
-      UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>
-    >;
-  },
-  queryClient?: QueryClient,
-): UseQueryResult<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
-  const queryOptions = getGetUsersQueryOptions(options);
+export function useGetUsers<TData = Awaited<ReturnType<typeof getUsers>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUsers>>, TError, TData>>, }
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
+  const queryOptions = getGetUsersQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
 
-export type postUsersResponse200 = {
-  data: User;
-  status: 200;
-};
 
-export type postUsersResponseSuccess = postUsersResponse200 & {
+
+
+
+
+
+export type postUsersResponse200 = {
+  data: User
+  status: 200
+}
+
+export type postUsersResponseSuccess = (postUsersResponse200) & {
   headers: Headers;
 };
-export type postUsersResponse = postUsersResponseSuccess;
+;
+
+export type postUsersResponse = (postUsersResponseSuccess)
 
 export const getPostUsersUrl = () => {
-  return `/users`;
-};
+
+
+
+
+  return `/users`
+}
 
 /**
  * @summary Create user
  */
-export const postUsers = async (
-  postUsersBody: PostUsersBody,
-  options?: RequestInit,
-): Promise<postUsersResponse> => {
-  return apiClient<postUsersResponse>(getPostUsersUrl(), {
+export const postUsers = async (postUsersBody: PostUsersBody, options?: RequestInit): Promise<postUsersResponse> => {
+
+  return apiClient<postUsersResponse>(getPostUsersUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(postUsersBody),
-  });
-};
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(postUsersBody)
+  }
+);}
 
-export const getPostUsersMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof postUsers>>,
-    TError,
-    { data: PostUsersBody },
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof postUsers>>,
-  TError,
-  { data: PostUsersBody },
-  TContext
-> => {
-  const mutationKey = ["postUsers"];
-  const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey } };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof postUsers>>,
-    { data: PostUsersBody }
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return postUsers(data);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getPostUsersMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUsers>>, TError,{data: PostUsersBody}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postUsers>>, TError,{data: PostUsersBody}, TContext> => {
 
-export type PostUsersMutationResult = NonNullable<
-  Awaited<ReturnType<typeof postUsers>>
->;
-export type PostUsersMutationBody = PostUsersBody;
-export type PostUsersMutationError = unknown;
+const mutationKey = ['postUsers'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
 
-/**
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUsers>>, {data: PostUsersBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  postUsers(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PostUsersMutationResult = NonNullable<Awaited<ReturnType<typeof postUsers>>>
+    export type PostUsersMutationBody = PostUsersBody
+    export type PostUsersMutationError = unknown
+
+    /**
  * @summary Create user
  */
-export const usePostUsers = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof postUsers>>,
-      TError,
-      { data: PostUsersBody },
-      TContext
-    >;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof postUsers>>,
-  TError,
-  { data: PostUsersBody },
-  TContext
-> => {
-  return useMutation(getPostUsersMutationOptions(options), queryClient);
-};
+export const usePostUsers = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUsers>>, TError,{data: PostUsersBody}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof postUsers>>,
+        TError,
+        {data: PostUsersBody},
+        TContext
+      > => {
+      return useMutation(getPostUsersMutationOptions(options), queryClient);
+    }
 
 export type putUsersIdResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type putUsersIdResponseSuccess = putUsersIdResponse200 & {
+export type putUsersIdResponseSuccess = (putUsersIdResponse200) & {
   headers: Headers;
 };
-export type putUsersIdResponse = putUsersIdResponseSuccess;
+;
 
-export const getPutUsersIdUrl = (id: number) => {
-  return `/users/${id}`;
-};
+export type putUsersIdResponse = (putUsersIdResponseSuccess)
+
+export const getPutUsersIdUrl = (id: number,) => {
+
+
+
+
+  return `/users/${id}`
+}
 
 /**
  * @summary Update user
  */
-export const putUsersId = async (
-  id: number,
-  putUsersIdBody: PutUsersIdBody,
-  options?: RequestInit,
-): Promise<putUsersIdResponse> => {
-  return apiClient<putUsersIdResponse>(getPutUsersIdUrl(id), {
+export const putUsersId = async (id: number,
+    putUsersIdBody: PutUsersIdBody, options?: RequestInit): Promise<putUsersIdResponse> => {
+
+  return apiClient<putUsersIdResponse>(getPutUsersIdUrl(id),
+  {
     ...options,
-    method: "PUT",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(putUsersIdBody),
-  });
-};
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(putUsersIdBody)
+  }
+);}
 
-export const getPutUsersIdMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof putUsersId>>,
-    TError,
-    { id: number; data: PutUsersIdBody },
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof putUsersId>>,
-  TError,
-  { id: number; data: PutUsersIdBody },
-  TContext
-> => {
-  const mutationKey = ["putUsersId"];
-  const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey } };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof putUsersId>>,
-    { id: number; data: PutUsersIdBody }
-  > = (props) => {
-    const { id, data } = props ?? {};
 
-    return putUsersId(id, data);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getPutUsersIdMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putUsersId>>, TError,{id: number;data: PutUsersIdBody}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof putUsersId>>, TError,{id: number;data: PutUsersIdBody}, TContext> => {
 
-export type PutUsersIdMutationResult = NonNullable<
-  Awaited<ReturnType<typeof putUsersId>>
->;
-export type PutUsersIdMutationBody = PutUsersIdBody;
-export type PutUsersIdMutationError = unknown;
+const mutationKey = ['putUsersId'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
 
-/**
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putUsersId>>, {id: number;data: PutUsersIdBody}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  putUsersId(id,data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutUsersIdMutationResult = NonNullable<Awaited<ReturnType<typeof putUsersId>>>
+    export type PutUsersIdMutationBody = PutUsersIdBody
+    export type PutUsersIdMutationError = unknown
+
+    /**
  * @summary Update user
  */
-export const usePutUsersId = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof putUsersId>>,
-      TError,
-      { id: number; data: PutUsersIdBody },
-      TContext
-    >;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof putUsersId>>,
-  TError,
-  { id: number; data: PutUsersIdBody },
-  TContext
-> => {
-  return useMutation(getPutUsersIdMutationOptions(options), queryClient);
-};
+export const usePutUsersId = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putUsersId>>, TError,{id: number;data: PutUsersIdBody}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putUsersId>>,
+        TError,
+        {id: number;data: PutUsersIdBody},
+        TContext
+      > => {
+      return useMutation(getPutUsersIdMutationOptions(options), queryClient);
+    }
 
 export type deleteUsersIdResponse200 = {
-  data: void;
-  status: 200;
-};
+  data: void
+  status: 200
+}
 
-export type deleteUsersIdResponseSuccess = deleteUsersIdResponse200 & {
+export type deleteUsersIdResponseSuccess = (deleteUsersIdResponse200) & {
   headers: Headers;
 };
-export type deleteUsersIdResponse = deleteUsersIdResponseSuccess;
+;
 
-export const getDeleteUsersIdUrl = (id: number) => {
-  return `/users/${id}`;
-};
+export type deleteUsersIdResponse = (deleteUsersIdResponseSuccess)
+
+export const getDeleteUsersIdUrl = (id: number,) => {
+
+
+
+
+  return `/users/${id}`
+}
 
 /**
  * @summary Delete user
  */
-export const deleteUsersId = async (
-  id: number,
-  options?: RequestInit,
-): Promise<deleteUsersIdResponse> => {
-  return apiClient<deleteUsersIdResponse>(getDeleteUsersIdUrl(id), {
+export const deleteUsersId = async (id: number, options?: RequestInit): Promise<deleteUsersIdResponse> => {
+
+  return apiClient<deleteUsersIdResponse>(getDeleteUsersIdUrl(id),
+  {
     ...options,
-    method: "DELETE",
-  });
-};
+    method: 'DELETE'
 
-export const getDeleteUsersIdMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deleteUsersId>>,
-    TError,
-    { id: number },
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deleteUsersId>>,
-  TError,
-  { id: number },
-  TContext
-> => {
-  const mutationKey = ["deleteUsersId"];
-  const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey } };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deleteUsersId>>,
-    { id: number }
-  > = (props) => {
-    const { id } = props ?? {};
+  }
+);}
 
-    return deleteUsersId(id);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeleteUsersIdMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deleteUsersId>>
->;
 
-export type DeleteUsersIdMutationError = unknown;
+export const getDeleteUsersIdMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUsersId>>, TError,{id: number}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof deleteUsersId>>, TError,{id: number}, TContext> => {
 
-/**
+const mutationKey = ['deleteUsersId'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteUsersId>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteUsersId(id,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteUsersIdMutationResult = NonNullable<Awaited<ReturnType<typeof deleteUsersId>>>
+
+    export type DeleteUsersIdMutationError = unknown
+
+    /**
  * @summary Delete user
  */
-export const useDeleteUsersId = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deleteUsersId>>,
-      TError,
-      { id: number },
-      TContext
-    >;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof deleteUsersId>>,
-  TError,
-  { id: number },
-  TContext
-> => {
-  return useMutation(getDeleteUsersIdMutationOptions(options), queryClient);
-};
+export const useDeleteUsersId = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteUsersId>>, TError,{id: number}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteUsersId>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteUsersIdMutationOptions(options), queryClient);
+    }
 
 export type postLoginResponse200 = {
-  data: PostLogin200;
-  status: 200;
-};
+  data: PostLogin200
+  status: 200
+}
 
 export type postLoginResponse401 = {
-  data: void;
-  status: 401;
-};
+  data: void
+  status: 401
+}
 
-export type postLoginResponseSuccess = postLoginResponse200 & {
+export type postLoginResponseSuccess = (postLoginResponse200) & {
   headers: Headers;
 };
-export type postLoginResponseError = postLoginResponse401 & {
+export type postLoginResponseError = (postLoginResponse401) & {
   headers: Headers;
 };
 
-export type postLoginResponse =
-  | postLoginResponseSuccess
-  | postLoginResponseError;
+export type postLoginResponse = (postLoginResponseSuccess | postLoginResponseError)
 
 export const getPostLoginUrl = () => {
-  return `/login`;
-};
+
+
+
+
+  return `/login`
+}
 
 /**
  * @summary Login
  */
-export const postLogin = async (
-  postLoginBody: PostLoginBody,
-  options?: RequestInit,
-): Promise<postLoginResponse> => {
-  return apiClient<postLoginResponse>(getPostLoginUrl(), {
+export const postLogin = async (postLoginBody: PostLoginBody, options?: RequestInit): Promise<postLoginResponse> => {
+
+  return apiClient<postLoginResponse>(getPostLoginUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(postLoginBody),
-  });
-};
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(postLoginBody)
+  }
+);}
 
-export const getPostLoginMutationOptions = <
-  TError = void,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof postLogin>>,
-    TError,
-    { data: PostLoginBody },
-    TContext
-  >;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof postLogin>>,
-  TError,
-  { data: PostLoginBody },
-  TContext
-> => {
-  const mutationKey = ["postLogin"];
-  const { mutation: mutationOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey } };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof postLogin>>,
-    { data: PostLoginBody }
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return postLogin(data);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getPostLoginMutationOptions = <TError = void,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postLogin>>, TError,{data: PostLoginBody}, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postLogin>>, TError,{data: PostLoginBody}, TContext> => {
 
-export type PostLoginMutationResult = NonNullable<
-  Awaited<ReturnType<typeof postLogin>>
->;
-export type PostLoginMutationBody = PostLoginBody;
-export type PostLoginMutationError = void;
+const mutationKey = ['postLogin'];
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
 
-/**
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postLogin>>, {data: PostLoginBody}> = (props) => {
+          const {data} = props ?? {};
+
+          return  postLogin(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PostLoginMutationResult = NonNullable<Awaited<ReturnType<typeof postLogin>>>
+    export type PostLoginMutationBody = PostLoginBody
+    export type PostLoginMutationError = void
+
+    /**
  * @summary Login
  */
-export const usePostLogin = <TError = void, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof postLogin>>,
-      TError,
-      { data: PostLoginBody },
-      TContext
-    >;
-  },
-  queryClient?: QueryClient,
-): UseMutationResult<
-  Awaited<ReturnType<typeof postLogin>>,
-  TError,
-  { data: PostLoginBody },
-  TContext
-> => {
-  return useMutation(getPostLoginMutationOptions(options), queryClient);
-};
+export const usePostLogin = <TError = void,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postLogin>>, TError,{data: PostLoginBody}, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof postLogin>>,
+        TError,
+        {data: PostLoginBody},
+        TContext
+      > => {
+      return useMutation(getPostLoginMutationOptions(options), queryClient);
+    }
